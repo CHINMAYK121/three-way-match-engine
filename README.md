@@ -319,6 +319,3 @@ See the `sample-data/` directory for example JSON payloads showing what Gemini e
 
 ---
 
-## License
-
-MIT
