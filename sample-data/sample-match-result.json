@@ -1,0 +1,60 @@
+{
+  "poNumber": "CI4PO05788",
+  "overallStatus": "mismatch",
+  "reasons": [
+    "invoice_date_after_po_date:IN25MH2504251"
+  ],
+  "itemBreakdown": [
+    {
+      "itemKey": "24pcs-momos-spicy-veg",
+      "description": "Cheesy Spicy Veg Momos 24 Pcs",
+      "poQty": 120,
+      "totalGrnQty": 30,
+      "invoiceQty": 30,
+      "status": "partially_received",
+      "reasons": []
+    },
+    {
+      "itemKey": "24pcs-momos",
+      "description": "Chicken Momos 24 Pcs",
+      "poQty": 120,
+      "totalGrnQty": 30,
+      "invoiceQty": 30,
+      "status": "partially_received",
+      "reasons": []
+    },
+    {
+      "itemKey": "250g-hot-wings",
+      "description": "Meatigo Hot Wings 250g",
+      "poQty": 120,
+      "totalGrnQty": 30,
+      "invoiceQty": 30,
+      "status": "partially_received",
+      "reasons": []
+    },
+    {
+      "itemKey": "450g-curry-cut",
+      "description": "Meatigo Chicken Curry Cut Skinless 450g",
+      "poQty": 540,
+      "totalGrnQty": 30,
+      "invoiceQty": 30,
+      "status": "partially_received",
+      "reasons": []
+    },
+    {
+      "itemKey": "500g-kebab-seekh",
+      "description": "Frozen Chicken Seekh Kabab 500g",
+      "poQty": 120,
+      "totalGrnQty": 30,
+      "invoiceQty": 30,
+      "status": "partially_received",
+      "reasons": []
+    }
+  ],
+  "documentSummary": {
+    "poCount": 1,
+    "grnCount": 1,
+    "invoiceCount": 1
+  },
+  "lastEvaluatedAt": "2026-06-11T07:35:57.000Z"
+}

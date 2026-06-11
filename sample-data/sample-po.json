@@ -1,0 +1,12 @@
+{
+  "poNumber": "CI4PO05788",
+  "poDate": "2026-03-17",
+  "vendorName": "Polar Star Meats",
+  "items": [
+    { "sku": "FG-P-F-0503", "description": "Cheesy Spicy Veg Momos 24 Pcs", "quantity": 120, "unitPrice": 162 },
+    { "sku": "FG-P-F-0504", "description": "Chicken Momos 24 Pcs", "quantity": 120, "unitPrice": 195 },
+    { "sku": "FG-P-F-0609", "description": "Meatigo Hot Wings 250g", "quantity": 120, "unitPrice": 147 },
+    { "sku": "FG-P-F-0612", "description": "Meatigo Chicken Curry Cut Skinless 450g", "quantity": 540, "unitPrice": 176 },
+    { "sku": "FG-P-F-0603", "description": "Frozen Chicken Seekh Kabab 500g", "quantity": 120, "unitPrice": 185 }
+  ]
+}

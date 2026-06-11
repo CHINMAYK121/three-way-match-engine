@@ -1,0 +1,13 @@
+{
+  "grnNumber": "CI4000020234",
+  "poNumber": "CI4PO05788",
+  "grnDate": "2026-03-24",
+  "vendorName": "Polar Star Meats",
+  "items": [
+    { "sku": "11423", "description": "Spicy Veg Momos 24.0 Pieces", "receivedQuantity": 30 },
+    { "sku": "11424", "description": "Chicken Momos 24.0 Pieces", "receivedQuantity": 30 },
+    { "sku": "11460", "description": "Meatigo Hot Wings 250.0 g", "receivedQuantity": 30 },
+    { "sku": "11457", "description": "Meatigo Chicken Curry Cut Skinless Frozen 450.0 g", "receivedQuantity": 30 },
+    { "sku": "11453", "description": "Seekh Kebab 500.0 g", "receivedQuantity": 30 }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+	"info": {
+		"_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+		"name": "Three-Way Match Engine",
+		"description": "API collection for the Three-Way Match Engine. Upload PO, GRN, and Invoice PDFs, then retrieve match results.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Upload PO",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "file",
+							"type": "file",
+							"src": ""
+						},
+						{
+							"key": "documentType",
+							"value": "po",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{baseUrl}}/documents/upload",
+					"host": ["{{baseUrl}}"],
+					"path": ["documents", "upload"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Upload GRN",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "file",
+							"type": "file",
+							"src": ""
+						},
+						{
+							"key": "documentType",
+							"value": "grn",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{baseUrl}}/documents/upload",
+					"host": ["{{baseUrl}}"],
+					"path": ["documents", "upload"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Upload Invoice",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "file",
+							"type": "file",
+							"src": ""
+						},
+						{
+							"key": "documentType",
+							"value": "invoice",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{baseUrl}}/documents/upload",
+					"host": ["{{baseUrl}}"],
+					"path": ["documents", "upload"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Match Result",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/match/:poNumber",
+					"host": ["{{baseUrl}}"],
+					"path": ["match", ":poNumber"],
+					"variable": [
+						{
+							"key": "poNumber",
+							"value": "CI4PO05788"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Document by ID",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/documents/:id",
+					"host": ["{{baseUrl}}"],
+					"path": ["documents", ":id"],
+					"variable": [
+						{
+							"key": "id",
+							"value": "PASTE_DOCUMENT_ID"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:3000"
+		}
+	]
+}

@@ -1,0 +1,13 @@
+{
+  "invoiceNumber": "IN25MH2504251",
+  "poNumber": "CI4PO05788",
+  "invoiceDate": "2026-03-24",
+  "vendorName": "Polar Star Meats Pvt Ltd",
+  "items": [
+    { "sku": "PSM-CSVM24", "description": "PSM Cheesy Spicy Vegetable Momos 24Pcs", "quantity": 30, "unitPrice": 162 },
+    { "sku": "PSM-CM24", "description": "PSM Chicken Momos 24Pcs", "quantity": 30, "unitPrice": 195 },
+    { "sku": "PSM-HW250", "description": "Meatigo RTC Meatigo Hot Wings 250g", "quantity": 30, "unitPrice": 147 },
+    { "sku": "PSM-CCS450", "description": "Meatigo Chicken Curry Cuts 450g", "quantity": 30, "unitPrice": 176 },
+    { "sku": "PSM-SK500", "description": "PSM Frozen Chicken Seekh Kabab 500g", "quantity": 30, "unitPrice": 185 }
+  ]
+}

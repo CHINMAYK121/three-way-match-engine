@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Three-Way Match Reconciliation Dashboard</title>
+  <link rel="stylesheet" href="index.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <header class="header">
+      <div class="logo-area">
+        <div class="pulse-ring"></div>
+        <h1>Three-Way Match Engine</h1>
+      </div>
+      <p class="subtitle">Procurement Reconciliation & OCR Parsing Dashboard</p>
+    </header>
+
+    <main class="dashboard-grid">
+      <!-- Section 1: Upload Panel -->
+      <section class="card upload-card">
+        <h2>1. Upload Document</h2>
+        <p class="card-desc">Upload PO, GRN, or Invoice files to extract structured JSON data using Gemini API.</p>
+        
+        <form id="uploadForm">
+          <div class="form-group">
+            <label for="documentType">Document Type</label>
+            <div class="select-wrapper">
+              <select id="documentType" name="documentType" required>
+                <option value="po">Purchase Order (PO)</option>
+                <option value="grn">Goods Receipt Note (GRN)</option>
+                <option value="invoice">Invoice</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="drop-zone" id="dropZone">
+            <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+            </svg>
+            <span class="drop-text">Drag & drop document or click to browse</span>
+            <span class="file-limits">PDF, Images (PNG/JPG), TXT, CSV up to 10MB</span>
+            <input type="file" id="fileInput" name="file" accept=".pdf,.png,.jpg,.jpeg,.txt,.csv" required style="display:none;">
+          </div>
+          <div class="file-info" id="fileInfo">No file selected</div>
+
+          <button type="submit" class="btn btn-primary" id="uploadBtn">
+            <span>Parse & Upload Document</span>
+            <div class="spinner" id="uploadSpinner" style="display:none;"></div>
+          </button>
+        </form>
+
+        <div id="uploadFeedback" class="feedback-panel"></div>
+      </section>
+
+      <!-- Section 2: Match & Verification Panel -->
+      <section class="card match-card">
+        <h2>2. Reconciliation Dashboard</h2>
+        <p class="card-desc">Query three-way match status and line-item audits by Purchase Order number.</p>
+
+        <div class="search-bar">
+          <input type="text" id="poSearchInput" placeholder="Enter PO Number (e.g. PO-2024-001)">
+          <button type="button" class="btn btn-secondary" id="searchBtn">
+            <span>Fetch Match Status</span>
+          </button>
+        </div>
+
+        <div id="matchLoading" class="loading-state" style="display:none;">
+          <div class="spinner"></div>
+          <p>Analyzing reconciliation matching records...</p>
+        </div>
+
+        <div id="matchResultArea" class="match-result-area" style="display:none;">
+          <!-- Status Banner -->
+          <div class="status-banner" id="statusBanner">
+            <div class="status-badge" id="statusBadge">INSUFFICIENT_DOCUMENTS</div>
+            <p class="summary-text" id="summaryText">Waiting for matching documents...</p>
+          </div>
+
+          <!-- Document References -->
+          <div class="doc-refs-section">
+            <h3>Linked Documents</h3>
+            <div class="doc-grid" id="docGrid">
+              <!-- PO Card -->
+              <div class="doc-card" id="poDocCard">
+                <span class="doc-type-tag tag-po">PO</span>
+                <p class="doc-number" id="poDocNum">Missing</p>
+                <p class="doc-meta" id="poDocMeta">-</p>
+              </div>
+              <!-- GRN Card -->
+              <div class="doc-card" id="grnDocCard">
+                <span class="doc-type-tag tag-grn">GRN</span>
+                <p class="doc-number" id="grnDocNum">0 Received</p>
+                <p class="doc-meta" id="grnDocMeta">-</p>
+              </div>
+              <!-- Invoice Card -->
+              <div class="doc-card" id="invoiceDocCard">
+                <span class="doc-type-tag tag-invoice">Invoice</span>
+                <p class="doc-number" id="invoiceDocNum">0 Invoiced</p>
+                <p class="doc-meta" id="invoiceDocMeta">-</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item Level Quantities -->
+          <div class="items-section">
+            <h3>Line-Item Reconciliation Table</h3>
+            <div class="table-container">
+              <table class="item-table">
+                <thead>
+                  <tr>
+                    <th>Item Code</th>
+                    <th class="num-col">PO Qty</th>
+                    <th class="num-col">GRN Recv Qty</th>
+                    <th class="num-col">Inv Billed Qty</th>
+                    <th>Status</th>
+                    <th>Audit Insights</th>
+                  </tr>
+                </thead>
+                <tbody id="itemTableBody">
+                  <!-- Dynamic rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Mismatch Alerts -->
+          <div class="alerts-section" id="alertsSection" style="display:none;">
+            <h3>System Violations</h3>
+            <ul class="alerts-list" id="alertsList">
+              <!-- Dynamic alerts -->
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>
